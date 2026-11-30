@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -5,78 +6,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Login - Zero To Hero</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; }
-    .top-bar { background: #0f172a; color: white; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
-    .nav-pill { background: #334155; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; text-decoration: none; }
-    .wrap { display: flex; justify-content: center; align-items: center; min-height: 85vh; padding: 15px; }
-    .login-box { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 360px; }
-    h2 { text-align: center; color: #333; margin-top: 0; }
-    input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
-    button.main-btn { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 8px; }
-    .otp-btn { background: #10b981 !important; }
-    .toggle-link { display: block; text-align: center; color: #007bff; font-size: 14px; margin-top: 14px; cursor: pointer; text-decoration: underline; }
-    .hidden { display: none; }
-    .msg { font-size: 14px; text-align: center; margin-top: 12px; font-weight: bold; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f6;
+      margin: 0;
+    }
+    .top-bar {
+      background: #0f172a;
+      color: white;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-pill {
+      background: #334155;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 85vh;
+      padding: 15px;
+    }
+    .login-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 360px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-top: 0;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    button.main-btn {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .toggle-link {
+      display: block;
+      text-align: center;
+      color: #007bff;
+      font-size: 14px;
+      margin-top: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .msg {
+      font-size: 14px;
+      text-align: center;
+      margin-top: 12px;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <button type="button" class="nav-pill" onclick="history.back()">⬅️ Back</button>
+  <button type="button" class="nav-pill"
+    onclick="history.back()">⬅️ Back</button>
   <span>Admin Panel</span>
   <a href="index.html" class="nav-pill">🏠 Home</a>
 </div>
 
 <div class="wrap">
   <div class="login-box">
-    <!-- Email & Password Login -->
-    <div id="emailSection">
-      <h2>Admin Login</h2>
-      <form id="loginForm">
-        <input type="email" id="adminEmail" placeholder="Admin Email" required>
-        <input type="password" id="adminPassword" placeholder="Password" required>
-        <button type="submit" class="main-btn" id="loginBtn">Secure Login</button>
-      </form>
-      <span class="toggle-link" onclick="showOtpBox()">पासवर्ड भूल गए? Mobile OTP से नया पासवर्ड बनाएं</span>
-    </div>
+    <h2>Admin Login</h2>
 
-    <!-- Mobile OTP Password Reset -->
-    <div id="otpSection" class="hidden">
-      <h2>Mobile OTP Verification</h2>
-      <input type="tel" id="adminPhone" placeholder="+91 के साथ मोबाइल नंबर" value="+91">
-      <div id="recaptcha-container"></div>
-      <button type="button" class="main-btn otp-btn" id="sendOtpBtn">OTP भेजें</button>
-      
-      <div id="verifyBox" class="hidden" style="margin-top:10px;">
-        <input type="number" id="otpCode" placeholder="6-अंकों का OTP डालें">
-        <input type="text" id="newAdminPass" placeholder="नया Admin Password लिखें">
-        <button type="button" class="main-btn" id="verifyOtpBtn">OTP वेरिफाई करें और लॉगिन करें</button>
-      </div>
-      <span class="toggle-link" onclick="showEmailBox()">वापस Email Login पर जाएं</span>
-    </div>
+    <form id="loginForm">
+      <input type="email" id="adminEmail"
+        placeholder="Admin Email" required>
+
+      <input type="password" id="adminPassword"
+        placeholder="Password" required>
+
+      <button type="submit" class="main-btn"
+        id="loginBtn">Secure Login</button>
+    </form>
+
+    <span class="toggle-link" id="resetLink">
+      पासवर्ड भूल गए? Email से Reset करें
+    </span>
 
     <p id="statusMsg" class="msg"></p>
   </div>
 </div>
 
-<script>
-  function showOtpBox() {
-    document.getElementById('emailSection').classList.add('hidden');
-    document.getElementById('otpSection').classList.remove('hidden');
-    document.getElementById('statusMsg').textContent = "";
-  }
-  function showEmailBox() {
-    document.getElementById('otpSection').classList.add('hidden');
-    document.getElementById('emailSection').classList.remove('hidden');
-    document.getElementById('statusMsg').textContent = "";
-  }
-</script>
-
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyCtc5bzTqZD2V6TIO3aQF1nOsz8fSZIsTM",
   authDomain: "zero-to-hero-smart-schoo-bf738.firebaseapp.com",
@@ -87,91 +142,75 @@ const firebaseConfig = {
   measurementId: "G-3JQBXK8NRQ"
 };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const statusMsg = document.getElementById('statusMsg');
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-  // Auto-create default admin account in Firestore if not set yet
-  async function initAdmin() {
-    const adminRef = doc(db, "settings", "adminAccount");
-    const snap = await getDoc(adminRef);
-    if (!snap.exists()) {
-      await setDoc(adminRef, {
-        email: "zero2heropk@gmail.com",
-        password: "admin123"
-      });
+const statusMsg = document.getElementById("statusMsg");
+const loginBtn = document.getElementById("loginBtn");
+
+// Admin Email Login
+document.getElementById("loginForm")
+.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("adminEmail")
+    .value.trim().toLowerCase();
+
+  const password = document.getElementById("adminPassword").value;
+
+  loginBtn.textContent = "Checking...";
+  loginBtn.disabled = true;
+  statusMsg.textContent = "";
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    if (result.user.email.toLowerCase() !==
+        "zero2heropk@gmail.com") {
+      await signOut(auth);
+      throw new Error("यह Admin Email अधिकृत नहीं है।");
+    }
+
+    localStorage.setItem("adminLoggedIn", "true");
+    window.location.href = "admin.html";
+
+  } catch (error) {
+    loginBtn.textContent = "Secure Login";
+    loginBtn.disabled = false;
+    statusMsg.style.color = "red";
+
+    if (error.code === "auth/invalid-credential") {
+      statusMsg.textContent = "गलत Email या Password!";
+    } else {
+      statusMsg.textContent = error.message;
     }
   }
-  initAdmin();
+});
 
-  // Direct Database Login (Works 100% in App & Browser)
-  document.getElementById('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('adminEmail').value.trim().toLowerCase();
-    const password = document.getElementById('adminPassword').value.trim();
-    const btn = document.getElementById('loginBtn');
+// Password Reset by Email
+document.getElementById("resetLink")
+.addEventListener("click", async () => {
+  const email = document.getElementById("adminEmail")
+    .value.trim().toLowerCase();
 
-    btn.textContent = "Checking...";
-    statusMsg.textContent = "";
+  if (!email) {
+    statusMsg.style.color = "red";
+    statusMsg.textContent = "पहले अपना Admin Email लिखें।";
+    return;
+  }
 
-    try {
-      const adminRef = doc(db, "settings", "adminAccount");
-      const snap = await getDoc(adminRef);
-      const data = snap.data();
-
-      if (data && data.email === email && data.password === password) {
-        localStorage.setItem("adminLoggedIn", "true");
-        window.location.href = "admin.html";
-      } else {
-        btn.textContent = "Secure Login";
-        statusMsg.style.color = "red";
-        statusMsg.textContent = "गलत Email या Password! (पहली बार के लिए पासवर्ड: admin123)";
-      }
-    } catch (error) {
-      btn.textContent = "Secure Login";
-      statusMsg.style.color = "red";
-      statusMsg.textContent = "Database Error: " + error.message;
-    }
-  });
-
-  // Mobile OTP Reset
-  let confirmationResult;
-  document.getElementById('sendOtpBtn').addEventListener('click', async () => {
-    const phone = document.getElementById('adminPhone').value.trim();
-    try {
-      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { 'size': 'invisible' });
-      confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
-      document.getElementById('verifyBox').classList.remove('hidden');
-      statusMsg.style.color = "green";
-      statusMsg.textContent = "OTP भेज दिया गया है!";
-    } catch (error) {
-      statusMsg.style.color = "red";
-      statusMsg.textContent = "OTP Error: " + error.code;
-    }
-  });
-
-  document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
-    const code = document.getElementById('otpCode').value.trim();
-    const newPass = document.getElementById('newAdminPass').value.trim();
-    if (!newPass) {
-      statusMsg.style.color = "red";
-      statusMsg.textContent = "कृपया नया पासवर्ड लिखें!";
-      return;
-    }
-    try {
-      await confirmationResult.confirm(code);
-      await setDoc(doc(db, "settings", "adminAccount"), {
-        email: "zero2heropk@gmail.com",
-        password: newPass
-      });
-      localStorage.setItem("adminLoggedIn", "true");
-      window.location.href = "admin.html";
-    } catch (error) {
-      statusMsg.style.color = "red";
-      statusMsg.textContent = "गलत OTP!";
-    }
-  });
+  try {
+    await sendPasswordResetEmail(auth, email);
+    statusMsg.style.color = "green";
+    statusMsg.textContent =
+      "Password Reset Link आपके Email पर भेज दिया गया है।";
+  } catch (error) {
+    statusMsg.style.color = "red";
+    statusMsg.textContent = error.message;
+  }
+});
 </script>
 
 </body>
