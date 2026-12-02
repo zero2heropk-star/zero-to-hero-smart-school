@@ -206,9 +206,10 @@ toggleOtherClass();
 </script>
 
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, onAuthStateChanged, signOut } from "https://gstatic.com";
-  import { getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://gstatic.com";
+  
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCtc5bzTqZD2V6TIO3aQF1n0sz8fSZIsTM",
