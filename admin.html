@@ -241,7 +241,9 @@ toggleOtherClass();
     e.preventDefault();
     await addDoc(collection(db, "students"), {
       name: document.getElementById('sName').value,
-      className: document.getElementById('sClass').value,
+      className: document.getElementById('sClass').value === "Other"
+    ? document.getElementById('sOtherClass').value.trim()
+    : document.getElementById('sClass').value,
       fatherName: document.getElementById('sFather').value,
       phone: document.getElementById('sPhone').value,
       password: document.getElementById('sPass').value,
