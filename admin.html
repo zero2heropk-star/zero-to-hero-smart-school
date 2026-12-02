@@ -65,7 +65,24 @@
   <option value="Class 12">Class 12</option>
   <option value="Other">अन्य (Other)</option>
 </select>
-      
+ 
+const classSelect = document.getElementById("sClass");
+const otherClassInput = document.getElementById("sOtherClass");
+
+function toggleOtherClass() {
+    if (classSelect.value === "Other") {
+        otherClassInput.style.display = "block";
+        otherClassInput.required = true;
+    } else {
+        otherClassInput.style.display = "none";
+        otherClassInput.required = false;
+        otherClassInput.value = "";
+    }
+}
+
+classSelect.addEventListener("change", toggleOtherClass);
+toggleOtherClass();
+     
       <input type="text" id="sFather" placeholder="Father's Name" required>
       <input type="tel" id="sPhone" placeholder="Student Login ID / Mobile" required>
       <input type="text" id="sPass" placeholder="Create Student Password" required>
